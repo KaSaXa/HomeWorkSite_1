@@ -9,6 +9,8 @@ import org.skypro.skyshop.model.search.Searchable;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.Optional;
+import java.util.prefs.AbstractPreferences;
 
 @Service
 public class StorageService {
@@ -18,7 +20,9 @@ public class StorageService {
     public StorageService() {
         initTestData();
     }
-
+    public Optional<Product> getProductById(UUID id) {
+        return Optional.ofNullable(productMap.get(id));
+    }
     private void initTestData() {
         // Продукты
         productMap.put(UUID.randomUUID(), new SimpleProduct(UUID.randomUUID(), "Хлеб", 50));
